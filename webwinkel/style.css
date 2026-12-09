@@ -538,6 +538,7 @@ main > section ul li strong { font-family: var(--kop); color: var(--navy-diep); 
 .card p:last-of-type { margin-bottom: 1rem; }
 
 .engagement-note { color: var(--grijs); font-size: 0.95rem; max-width: var(--maat-smal); margin-top: 1.2rem; }
+.cta-uitleg { color: var(--grijs); font-size: 0.92rem; max-width: 30rem; margin-top: 0.7rem; }
 
 /* ---------- prijs-kaart ---------- */
 

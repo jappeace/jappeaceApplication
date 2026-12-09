@@ -486,8 +486,8 @@ begeleideMigratieKaart plek =
       H.preEscapedToHtml ("vanaf &euro;" <> migratieBasisprijsEuro <> " ")
       H.small "eenmalig"
     H.ul $ do
-      H.li "Wij verhuizen je producten, klanten en orders, en je oude links blijven werken"
-      H.li "Wij dragen het risico"
+      H.li "Wij verhuizen je producten, categorie\235n en pagina's, en je oude links blijven werken; klanten en orders neem je mee als optie"
+      H.li "Je betaalt pas na een geslaagde migratie"
       H.li $ case plek of
         NaastDoeHetZelf -> "Duurder dan zelf doen, maar met garanties"
         MetTeDuurPaneel -> "Een vaste prijs, met garanties"
@@ -666,7 +666,7 @@ webwinkelIndexPage = webwinkelBaseTemplate indexMeta $
 homeFaq :: [(FaqQuestion, FaqAnswer)]
 homeFaq =
   [ ( "Kan mijn webshop verhuisd worden?"
-    , faqAnswerText "Vrijwel altijd. Producten, teksten, afbeeldingen, klanten en de categoriestructuur zetten we geautomatiseerd over vanaf MijnWebwinkel, CCV Shop, Lightspeed en andere platformen, inclusief 301-redirects van al je oude URLs zodat je Google-posities meeverhuizen." )
+    , faqAnswerText "Vrijwel altijd. Producten, teksten, afbeeldingen en de categoriestructuur zetten we geautomatiseerd over vanaf MijnWebwinkel, CCV Shop, Lightspeed en andere platformen, inclusief 301-redirects van al je oude URLs, zodat je vindbaarheid in Google zo goed mogelijk behouden blijft. Klanten en orders neem je mee als optie." )
   , ( "Naar welk platform kan ik het beste verhuizen?"
     , faqAnswerText "Shopify voor minder technisch beheer, WooCommerce voor meer vrijheid, Lightspeed als je fysieke winkel en kassa centraal staan. Wat het beste past, hangt af van je assortiment en koppelingen. We helpen je kiezen in een gratis gesprek; in de rekenhulp kun je de keuze openlaten." )
   , ( "Hoe lang duurt een migratie?"
@@ -1381,6 +1381,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
           -- geloofwaardige eerste stap. De offerte-route blijft verderop
           -- (rekenhulp in de prijssectie, gesprek in de final-cta).
           H.a ! A.href "/scan.html" ! A.class_ "cta-button" $ "Beoordeel mijn webshop"
+          H.p ! A.class_ "cta-uitleg" $ "Gratis en vrijblijvend: vul het adres van je webshop in en je ziet binnen enkele minuten hoe snel en vindbaar hij is, en welke punten beter kunnen."
         H.img ! A.class_ "hero-image"
               ! A.src "/illustratie-ontsnappen.svg"
               ! A.alt "Illustratie van dozen die een bevroren webshop verlaten richting een zonnige nieuwe winkel"
@@ -1402,7 +1403,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
           H.img ! A.class_ "card-icon" ! A.src "/icoon-redirects.svg"
                 ! A.alt "Pijl die een nieuwe route neemt" ! A.width "56" ! A.height "56"
           H.h3 "Je plek in Google"
-          H.p "Elke oude link naar je shop blijft werken en stuurt bezoekers automatisch naar de juiste nieuwe pagina (301-redirects). Je opgebouwde positie in Google verhuist mee."
+          H.p "Elke oude link naar je shop blijft werken en stuurt bezoekers automatisch naar de juiste nieuwe pagina (301-redirects). Zo blijft je opgebouwde vindbaarheid in Google zo goed mogelijk behouden."
         H.li ! A.class_ "card" $ do
           H.img ! A.class_ "card-icon" ! A.src "/icoon-producten.svg"
                 ! A.alt "Doos met producten" ! A.width "56" ! A.height "56"
@@ -1417,7 +1418,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
           H.img ! A.class_ "card-icon" ! A.src "/icoon-thema.svg"
                 ! A.alt "Verfpalet" ! A.width "56" ! A.height "56"
           H.h3 "Thema"
-          H.p "Je nieuwe shop krijgt een thema dat de uitstraling van je huidige winkel volgt. Je begint niet met een kale winkel."
+          H.p "Je nieuwe shop komt op een standaard Shopify-thema dat je zelf naar je hand zet. Wil je je huidige uitstraling terug, dan zetten wij die voor je over (\8364\&749)."
         H.li ! A.class_ "card" $ do
           H.img ! A.class_ "card-icon" ! A.src "/icoon-talen.svg"
                 ! A.alt "Twee tekstballonnen" ! A.width "56" ! A.height "56"
@@ -1427,8 +1428,22 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
           H.img ! A.class_ "card-icon" ! A.src "/icoon-spaarpunten.svg"
                 ! A.alt "Munt met ster" ! A.width "56" ! A.height "56"
           H.h3 "Klanten & spaarpunten"
-          H.p "Klantaccounts, bestelgeschiedenis en spaarpuntensaldi verhuizen mee. Je klanten kunnen direct inloggen, met hun spaarpunten in het loyaliteitsprogramma van je nieuwe platform."
-      H.p ! A.class_ "engagement-note" $ "Ook de rest van je shop verhuist mee: informatiepagina's zoals over-ons en verzendinformatie, je blog, reviews, kortingscodes en cadeaubonnen. Als aparte dienst doen we ook grootschalige aanpassingen aan je productdata tijdens de migratie, zoals prijsaanpassingen, het opschonen van beschrijvingen of beschrijvingen voor Google bij al je afbeeldingen (alt-teksten)."
+          H.p "Klantaccounts, bestelgeschiedenis en spaarpuntensaldi neem je mee als optie. Je klanten loggen in met hun eigen e-mailadres en houden hun punten. Hun oude wachtwoord gaat niet mee: Shopify accepteert geen wachtwoorden van andere platformen."
+      -- Decision (review ryan, 9 dec 2026, doorgestuurd door Jappie): de
+      -- kaarten lazen alsof uitstraling en klantaccounts in de basisprijs
+      -- zaten. Dit blok zet basis, opties en de maandlasten naast elkaar,
+      -- met dezelfde bedragen als de prijspagina.
+      H.p ! A.class_ "engagement-note" $ do
+        toHtml ("Wat zit er in de prijs? De basis van \8364" <> migratieBasisprijsEuro
+          <> " plus een bedrag per product dekt je producten, categorie\235n, informatiepagina's, de doorverwijzingen van al je oude links, een testshop en de livegang. Uitstraling, klantaccounts, bestelgeschiedenis, voorraad, reviews, het verhuizen van je domeinnaam en e-mail kies je erbij; in "
+          :: Text)
+        H.a ! A.href "/prijzen.html?weergave=uitgebreid#rekenhulp" $ "de rekenhulp"
+        toHtml (" zie je meteen wat dat kost, en je krijgt vooraf \233\233n vaste prijs voor wat je kiest. Shopify zelf betaal je los: Basic kost \8364"
+          <> shopifyBasicJaarlijksEuroPerMaand
+          <> " per maand bij jaarlijkse betaling (prijspeil " <> shopifyPrijspeil
+          <> "), en apps die je erbij kiest rekenen hun eigen abonnement."
+          :: Text)
+      H.p ! A.class_ "engagement-note" $ "Je blog, kortingscodes en cadeaubonnen gaan ook mee. Als aparte dienst doen we ook grootschalige aanpassingen aan je productdata tijdens de migratie, zoals prijsaanpassingen, het opschonen van beschrijvingen of beschrijvingen voor Google bij al je afbeeldingen (alt-teksten)."
 
     -- En daarna: het blijvende gemak. Decision (Jappie, 12 aug 2026): de
     -- pagina verkocht alleen het verhuisproces; de eerste afgeronde
@@ -1469,7 +1484,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
     -- How it works: de gedeelde sectie van de landingspagina, met
     -- MijnWebwinkel-specifieke stapteksten.
     hoeHetWerktSectie
-      [ HoeHetWerktStap "Scan" "Ons programma leest je MijnWebwinkel-shop volledig uit en bouwt er een testshop mee op, met producten, vertalingen, categorie\235n en doorverwijzingen."
+      [ HoeHetWerktStap "Uitlezen" "Ons programma leest je MijnWebwinkel-shop volledig uit en bouwt er een testshop mee op, met producten, vertalingen, categorie\235n en doorverwijzingen."
       , HoeHetWerktStap "Wennen" "De testshop draait naast je MijnWebwinkel-shop, die gewoon doordraait. Je raakt op je gemak bekend met je nieuwe shop."
       , HoeHetWerktStap "Livegang" "Ben je er klaar voor? Dan wijzen we je domeinnaam op de nieuwe shop en ben je verhuisd. We houden de downtime zo klein mogelijk."
       ]
@@ -1487,19 +1502,20 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
         "1376" "768")
       (H.div ! A.class_ "testimonials" $
         H.blockquote $ do
-          H.p "Je weet het al: MijnWebwinkel gaat nergens meer heen. Geen nieuwe features, geen community, trage support. Trage laadtijden schaden je SEO, en dat is op MijnWebwinkel niet te verbeteren. Gelukkig hoef je daar niet op te wachten: verhuizen is inmiddels een gebaande weg."
+          H.p "Wij doen de verhuizing van begin tot eind. Je bekijkt alles eerst in een testshop naast je huidige winkel, en pas als jij er klaar voor bent gaat de nieuwe shop live."
           H.p $ do
             H.a ! A.href "/waarom-mijnwebwinkel.html" $ "Waarom wordt MijnWebwinkel niet meer doorontwikkeld?"
             H.preEscapedToHtml (" &rarr;" :: Text)
           H.p $ do
             H.a ! A.href "/blog/het-miljard-van-shopify-waarom-geen-nederlands-platform-kan-bijbenen.html" $ "Het miljard van Shopify: waarom geen Nederlands platform kan bijbenen"
             H.preEscapedToHtml (" &rarr;" :: Text))
-      [ WaaromPunt "Geen risico" "Je betaalt pas na een succesvolle migratie."
+      [ WaaromPunt "Betalen na de verhuizing" "Je betaalt pas als de migratie geslaagd is."
       , WaaromPunt "Geautomatiseerd" "Geen handmatig overtypen, geen kopieerfouten."
       , WaaromPunt "Gecontroleerd" "Het programma telt na afloop alles na, van elk product tot elke klant."
-      , WaaromPunt "SEO-behoud" "Elke oude link blijft werken en je opgebouwde positie in Google verhuist mee."
+      , WaaromPunt "Oude links blijven werken" "Elke oude link stuurt door naar de juiste nieuwe pagina, zodat je vindbaarheid zo goed mogelijk behouden blijft."
       , WaaromPunt "Meertalig" "Vertalingen correct gekoppeld via de offici\235le koppelingen van je nieuwe platform."
-      , WaaromPunt "Vaste prijs" "Geen uurtarief, je weet vooraf wat het kost."
+      , WaaromPunt "Fouten in de verhuizing gratis hersteld" "Is bij de livegang iets niet goed overgezet, of werkte het toen al anders dan in je offerte, dan herstellen we het gratis. Melden kan tot twaalf maanden na de livegang; latere wijzigingen van jou, een ander, Shopify of een app vallen daarbuiten."
+      , WaaromPunt "Vaste prijs" "Geen uurtarief: vooraf \233\233n vaste prijs voor de onderdelen die je kiest."
       ]
 
     -- Pricing
@@ -1581,9 +1597,9 @@ mijnwebwinkelFaq =
         H.a ! A.href exporterAanmeldUrl $ "onze exporter"
         toHtml (" haal je je producten uit MijnWebwinkel als bestand dat je zo in Shopify importeert, en je orders als bestand voor Excel. Je begint met " <> welkomstPunten <> " gratis punten en betaalt daarna alleen voor wat je ophaalt. Het importeren, je thema en de doorverwijzingen voor Google regel je dan zelf.") )
   , ( "Kunnen jullie een website importeren naar Shopify?"
-    , faqAnswerText "Ja. Producten, teksten, afbeeldingen, klanten en de categoriestructuur van je bestaande website worden automatisch naar Shopify overgezet, inclusief automatische doorverwijzingen (301-redirects) van al je oude links, zodat je Google-posities meeverhuizen." )
+    , faqAnswerText "Ja. Producten, teksten, afbeeldingen en de categoriestructuur van je bestaande website worden automatisch naar Shopify overgezet, inclusief automatische doorverwijzingen (301-redirects) van al je oude links, zodat je vindbaarheid in Google zo goed mogelijk behouden blijft. Klanten en orders neem je mee als optie." )
   , ( "Worden spaarpunten ook overgezet?"
-    , faqAnswerText "Ja. Spaarpuntensaldi van je klanten worden meegenomen naar het loyaliteitsprogramma van je nieuwe platform." )
+    , faqAnswerText "Ja, als je je klantaccounts meeneemt. De spaarpuntensaldi gaan dan mee naar het loyaliteitsprogramma van je nieuwe platform; de eerste 1.000 accounts met punten zitten in de prijs van de klantaccounts." )
   , ( "Verhuizen mijn pagina's, reviews en kortingscodes ook?"
     , faqAnswerHtml $ do
         "Ja. Informatiepagina's zoals over-ons en verzendinformatie en je blog verhuizen standaard mee. Reviews neem je als optie mee in "
