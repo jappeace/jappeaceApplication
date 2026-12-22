@@ -2559,15 +2559,15 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
         H.tr $ do
           H.td "Shopify Basic"
           H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;28" :: Text)
-      H.p "Van de standaardpakketten van Lightspeed C-Series heeft alleen Professional ingebouwde zakelijke verkoop (B2B). Essential en Advanced zijn beperkt tot 250 en 5.000 productvarianten, Professional tot 15.000. Shopify Basic heeft geen productlimiet, en Shopify B2B zit erin."
+      H.p "Van de standaardpakketten van Lightspeed C-Series heeft alleen Professional ingebouwde zakelijke verkoop (B2B). Essential en Advanced zijn beperkt tot 250 en 5.000 productvarianten, Professional tot 15.000. Shopify Basic heeft geen productlimiet, en Shopify B2B zit erin, met maximaal 3 catalogi (prijslijsten)."
       H.p $ do
         "De elektronicagroothandel uit "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/klantverhaal-van-ccv-en-lightspeed-naar-een-shopify-shop-met-b2b.html" $ "ons klantverhaal"
-        H.preEscapedToHtml (" zat daarom op Professional en verkoopt nu in \233\233n Shopify-shop op Basic aan consumenten en bedrijven, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
+        H.preEscapedToHtml (" zat voor zijn zakelijke verkoop op Professional en verkoopt nu in \233\233n Shopify-shop op Basic aan consumenten en bedrijven, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
       H.p $ do
-        "Dit vergelijkt abonnementen, niet de totale kosten: bij allebei komen transactiekosten en apps erbij. De transactiekosten en de prijzen bij jaarbetaling staan in "
+        "Dit vergelijkt abonnementen, niet de totale kosten: bij allebei komen transactiekosten en apps erbij. De prijzen bij jaarbetaling en de betaalkosten van Shopify staan in "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html" $ "onze vergelijking"
-        "."
+        "; die van C-Series zijn niet openbaar."
       H.p ! A.class_ "engagement-note" $ do
         "Prijzen per maand bij maandbetaling, volgens de prijspagina's van "
         H.a ! A.href "https://www.lightspeedhq.com/nl/ecommerce/prijzen/" $ "Lightspeed"
